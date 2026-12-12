@@ -181,7 +181,7 @@ licence texts follow the package list.
   phf 0.13.1 - MIT - Steven Fackler <sfackler@gmail.com>
   phf_shared 0.13.1 - MIT - Steven Fackler <sfackler@gmail.com>
   pico-args 0.5.0 - MIT - Yevhenii Reizner <razrfalcon@gmail.com>
-  pin-project-lite 0.2.17 - MIT - the pin-project-lite contributors
+  pin-project-lite 0.2.19 - MIT - the pin-project-lite contributors
   piper 0.2.5 - MIT - Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net>
   png 0.17.16 - MIT - The image-rs Developers
   polling 3.11.0 - MIT - Stjepan Glavina <stjepang@gmail.com>, John Nunley <dev@notgull.net>

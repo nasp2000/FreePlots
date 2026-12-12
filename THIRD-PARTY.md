@@ -6,7 +6,7 @@ It lists every crate that can reach a shipped binary and separates the
 always-linked runtime, the optional desktop window, build-time helpers and
 development-only packages.
 
-- Lockfile: `Cargo.lock` SHA-256 `1a89b37ef76c5f98fe717b9ebbcf2e8ab7cee68c9c3e7c85e074b4adb251e98f`
+- Lockfile: `Cargo.lock` SHA-256 `e9e690e022a08516666858c2dc588045f21e70079aa04ca1bc2aac8a571d6681`
 - Build targets: `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc`
 - Policy: `deny.toml`; CI runs `cargo deny check licenses advisories` and
   regenerates this file with `python3 scripts/licence-inventory.py --check`.
@@ -181,7 +181,7 @@ development-only packages.
 | `phf` | 0.13.1 | MIT |  | Linux |
 | `phf_shared` | 0.13.1 | MIT |  | Linux |
 | `pico-args` | 0.5.0 | MIT |  | all |
-| `pin-project-lite` | 0.2.17 | MIT | Apache-2.0 OR MIT | all |
+| `pin-project-lite` | 0.2.19 | MIT | Apache-2.0 OR MIT | all |
 | `piper` | 0.2.5 | MIT | MIT OR Apache-2.0 | Linux |
 | `png` | 0.17.16 | MIT | MIT OR Apache-2.0 | all |
 | `polling` | 3.11.0 | MIT | Apache-2.0 OR MIT | Linux |

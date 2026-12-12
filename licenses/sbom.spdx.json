@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "FreePlots-all-targets",
-  "documentNamespace": "https://github.com/nasp2000/FreePlots/sbom/1a89b37ef76c5f98/all-targets",
+  "documentNamespace": "https://github.com/nasp2000/FreePlots/sbom/e9e690e022a08516/all-targets",
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
@@ -2875,10 +2875,10 @@
       "comment": "roles=desktop; platforms=all"
     },
     {
-      "SPDXID": "SPDXRef-Package-pin-project-lite-0.2.17",
+      "SPDXID": "SPDXRef-Package-pin-project-lite-0.2.19",
       "name": "pin-project-lite",
-      "versionInfo": "0.2.17",
-      "downloadLocation": "https://crates.io/api/v1/crates/pin-project-lite/0.2.17/download",
+      "versionInfo": "0.2.19",
+      "downloadLocation": "https://crates.io/api/v1/crates/pin-project-lite/0.2.19/download",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
       "licenseDeclared": "Apache-2.0 OR MIT",
@@ -2887,7 +2887,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/pin-project-lite@0.2.17"
+          "referenceLocator": "pkg:cargo/pin-project-lite@0.2.19"
         }
       ],
       "comment": "roles=desktop; platforms=all"
@@ -6626,7 +6626,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-pin-project-lite-0.2.17"
+      "relatedSpdxElement": "SPDXRef-Package-pin-project-lite-0.2.19"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
