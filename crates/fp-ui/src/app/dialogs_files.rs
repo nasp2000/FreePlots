@@ -1027,7 +1027,7 @@ impl FreePlotsApp {
                     // multi-panel plot can outgrow a small window, so only that
                     // case needs scrolling to keep every panel reachable.
                     let mut marks = brush.lock().map(|marks| marks.clone()).unwrap_or_default();
-                    let response = if plot.panels.is_empty() {
+                    let (response, plot_area) = if plot.panels.is_empty() {
                         crate::plot_view::show_with_marks(ui, &plot, &overlay, &mut marks)
                     } else {
                         egui::ScrollArea::both()
@@ -1039,6 +1039,12 @@ impl FreePlotsApp {
                     };
                     if let Ok(mut shared) = brush.lock() {
                         *shared = marks;
+                    }
+                    if response.double_clicked()
+                        && let Some(position) = response.interact_pointer_pos()
+                        && crate::plot_view::on_axis(plot_area, position)
+                    {
+                        action_tx.send(GraphAction::AxisScale).ok();
                     }
                     response.context_menu(|ui| {
                         ui.weak(catalog.label("Brush points: Ctrl+click a point"));
@@ -1167,7 +1173,7 @@ impl FreePlotsApp {
                                 .inner
                         }
                     };
-                    let response = ui
+                    let (response, plot_area) = ui
                         .allocate_ui_with_layout(
                             egui::vec2(plot_width, available.y),
                             egui::Layout::top_down(egui::Align::Min),
@@ -1176,6 +1182,12 @@ impl FreePlotsApp {
                         .inner;
                     if let Ok(mut shared) = brush.lock() {
                         *shared = marks;
+                    }
+                    if response.double_clicked()
+                        && let Some(position) = response.interact_pointer_pos()
+                        && crate::plot_view::on_axis(plot_area, position)
+                    {
+                        graph_action = Some(GraphAction::AxisScale);
                     }
                     response.context_menu(|ui| {
                         let catalog = self.catalog();

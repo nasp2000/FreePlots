@@ -15,15 +15,35 @@ const RIGHT: f32 = 18.0;
 const TOP: f32 = 34.0;
 const BOTTOM: f32 = 44.0;
 
-/// Draws a plot in the available space and returns the response.
-pub fn show(ui: &mut egui::Ui, spec: &PlotSpec) -> egui::Response {
+/// Draws a plot in the available space and returns the response and the axes
+/// box drawn this frame.
+pub fn show(ui: &mut egui::Ui, spec: &PlotSpec) -> (egui::Response, Rect) {
     show_with(ui, spec, &GraphOverlay::default())
 }
 
 /// Draws a plot with the presentation edits (subtitle, footer, reference lines).
-pub fn show_with(ui: &mut egui::Ui, spec: &PlotSpec, overlay: &GraphOverlay) -> egui::Response {
+pub fn show_with(
+    ui: &mut egui::Ui,
+    spec: &PlotSpec,
+    overlay: &GraphOverlay,
+) -> (egui::Response, Rect) {
     let mut marks = Vec::new();
     show_with_marks(ui, spec, overlay, &mut marks)
+}
+
+/// Whether `position` is on one of the plot's axes — the axis lines, their tick
+/// labels or their titles. The graph windows open the axis scale dialog on a
+/// double click there.
+pub fn on_axis(plot: Rect, position: Pos2) -> bool {
+    let x_axis = Rect::from_min_max(
+        pos2(plot.left(), plot.bottom() - 4.0),
+        pos2(plot.right(), plot.bottom() + 42.0),
+    );
+    let y_axis = Rect::from_min_max(
+        pos2(plot.left() - 58.0, plot.top()),
+        pos2(plot.left() + 4.0, plot.bottom()),
+    );
+    x_axis.contains(position) || y_axis.contains(position)
 }
 
 /// Draws the plot and lets Ctrl+click mark (brush) single points, as the
@@ -34,7 +54,7 @@ pub fn show_with_marks(
     spec: &PlotSpec,
     overlay: &GraphOverlay,
     marks: &mut Vec<(usize, usize)>,
-) -> egui::Response {
+) -> (egui::Response, Rect) {
     let rescaled;
     let spec = if overlay.x_range.is_some() || overlay.y_range.is_some() {
         rescaled = overlay.rescale(spec);
@@ -106,7 +126,7 @@ pub fn show_with_marks(
             }
         }
     }
-    response
+    (response, plot)
 }
 
 /// Index of the data point nearest to `position`, within a few pixels.
@@ -914,6 +934,66 @@ mod tests {
         let rect = Rect::from_center_size(Pos2::new(400.0, 450.0), frame);
         assert!((rect.top() - (900.0 - frame.y) / 2.0).abs() < 0.01);
         let _ = canvas;
+    }
+
+    #[test]
+    fn the_axis_bands_take_a_double_click() {
+        let plot = Rect::from_min_max(pos2(80.0, 60.0), pos2(600.0, 400.0));
+        // The axis line, its tick labels and its title are all part of the band.
+        assert!(on_axis(plot, pos2(300.0, 400.0)));
+        assert!(on_axis(plot, pos2(300.0, 430.0)));
+        assert!(on_axis(plot, pos2(70.0, 200.0)));
+        assert!(on_axis(plot, pos2(30.0, 200.0)));
+        // The plot itself and the room under the axis title are not.
+        assert!(!on_axis(plot, pos2(300.0, 200.0)));
+        assert!(!on_axis(plot, pos2(300.0, 455.0)));
+        assert!(!on_axis(plot, pos2(650.0, 200.0)));
+    }
+
+    #[test]
+    fn a_double_click_on_the_axis_is_reported() {
+        use egui_kittest::Harness;
+
+        #[derive(Default)]
+        struct State {
+            plot: Option<Rect>,
+            hit: bool,
+        }
+
+        let mut harness = Harness::builder()
+            .with_size(vec2(700.0, 500.0))
+            .with_step_dt(1.0 / 60.0)
+            .build_ui_state(
+                |ui, state: &mut State| {
+                    let (response, plot) = show_with(ui, &spec(), &GraphOverlay::default());
+                    state.plot = Some(plot);
+                    if response.double_clicked()
+                        && let Some(position) = response.interact_pointer_pos()
+                        && on_axis(plot, position)
+                    {
+                        state.hit = true;
+                    }
+                },
+                State::default(),
+            );
+        harness.run();
+        let plot = harness.state().plot.expect("the plot was drawn");
+        let pos = pos2(plot.center().x, plot.bottom() + 8.0);
+        harness.hover_at(pos);
+        harness.run();
+        for pressed in [true, false, true, false] {
+            harness.event(egui::Event::PointerButton {
+                pos,
+                button: egui::PointerButton::Primary,
+                pressed,
+                modifiers: egui::Modifiers::NONE,
+            });
+            harness.run();
+        }
+        assert!(
+            harness.state().hit,
+            "the double click on the x axis was not reported"
+        );
     }
 
     #[test]
