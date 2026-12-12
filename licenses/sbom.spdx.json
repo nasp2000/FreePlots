@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "FreePlots-all-targets",
-  "documentNamespace": "https://github.com/nasp2000/FreePlots/sbom/0f704877f0d12e02/all-targets",
+  "documentNamespace": "https://github.com/nasp2000/FreePlots/sbom/1a89b37ef76c5f98/all-targets",
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
@@ -3667,19 +3667,19 @@
       "comment": "roles=build; platforms=all"
     },
     {
-      "SPDXID": "SPDXRef-Package-serde-json-1.0.145",
+      "SPDXID": "SPDXRef-Package-serde-json-1.0.157",
       "name": "serde_json",
-      "versionInfo": "1.0.145",
-      "downloadLocation": "https://crates.io/api/v1/crates/serde_json/1.0.145/download",
+      "versionInfo": "1.0.157",
+      "downloadLocation": "https://crates.io/api/v1/crates/serde_json/1.0.157/download",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT OR Apache-2.0",
-      "copyrightText": "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "copyrightText": "the serde_json contributors",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde_json@1.0.145"
+          "referenceLocator": "pkg:cargo/serde_json@1.0.157"
         }
       ],
       "comment": "roles=runtime; platforms=all"
@@ -5719,6 +5719,24 @@
       "comment": "roles=build; platforms=all"
     },
     {
+      "SPDXID": "SPDXRef-Package-zmij-1.0.23",
+      "name": "zmij",
+      "versionInfo": "1.0.23",
+      "downloadLocation": "https://crates.io/api/v1/crates/zmij/1.0.23/download",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "David Tolnay <dtolnay@gmail.com>",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zmij@1.0.23"
+        }
+      ],
+      "comment": "roles=runtime; platforms=all"
+    },
+    {
       "SPDXID": "SPDXRef-Package-zune-core-0.4.12",
       "name": "zune-core",
       "versionInfo": "0.4.12",
@@ -6828,7 +6846,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-serde-json-1.0.145"
+      "relatedSpdxElement": "SPDXRef-Package-serde-json-1.0.157"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -7394,6 +7412,11 @@
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-Package-zerocopy-derive-0.8.63"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-zmij-1.0.23"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",

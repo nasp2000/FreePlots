@@ -6,7 +6,7 @@ It lists every crate that can reach a shipped binary and separates the
 always-linked runtime, the optional desktop window, build-time helpers and
 development-only packages.
 
-- Lockfile: `Cargo.lock` SHA-256 `0f704877f0d12e02c3c8e87ae9baeb22238d4f71ee133ded8aff18f97c9308e1`
+- Lockfile: `Cargo.lock` SHA-256 `1a89b37ef76c5f98fe717b9ebbcf2e8ab7cee68c9c3e7c85e074b4adb251e98f`
 - Build targets: `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc`
 - Policy: `deny.toml`; CI runs `cargo deny check licenses advisories` and
   regenerates this file with `python3 scripts/licence-inventory.py --check`.
@@ -18,7 +18,7 @@ development-only packages.
 
 | Role | Packages |
 |---|---:|
-| Runtime (always linked into the CLI) | 10 |
+| Runtime (always linked into the CLI) | 11 |
 | Desktop (linked when the window feature is on) | 258 |
 | Build time (proc-macros and helpers; never linked) | 34 |
 | Development only (never shipped) | 20 |
@@ -35,8 +35,9 @@ development-only packages.
 | `ryu` | 1.0.23 | Apache-2.0 | Apache-2.0 OR BSL-1.0 | all |
 | `serde` | 1.0.228 | MIT | MIT OR Apache-2.0 | all |
 | `serde_core` | 1.0.228 | MIT | MIT OR Apache-2.0 | all |
-| `serde_json` | 1.0.145 | MIT | MIT OR Apache-2.0 | all |
+| `serde_json` | 1.0.157 | MIT | MIT OR Apache-2.0 | all |
 | `thiserror` | 2.0.21 | MIT | MIT OR Apache-2.0 | all |
+| `zmij` | 1.0.23 | MIT |  | all |
 
 ## Desktop (linked when the window feature is on)
 
