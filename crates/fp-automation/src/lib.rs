@@ -146,6 +146,8 @@ impl Automation {
         };
         for segment in rest {
             self.click(segment)?;
+            // A popup enters the accessibility tree one frame after it opens.
+            self.harness.run();
         }
         self.click(last)
     }
