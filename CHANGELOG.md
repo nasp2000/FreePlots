@@ -6,6 +6,19 @@ All notable changes to FreePlots are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-13
+
+### Added
+
+- Double-click on a graph axis opens the axis scale dialog, in the in-app window
+  and in the native graph window.
+
+### Security
+
+- `serde_json` 1.0.157, closing three advisories published in December 2026
+  against 1.0.145.
+- `pin-project-lite` 0.2.19, replacing a yanked 0.2.17.
+
 ## [0.1.5] - 2026-11-23
 
 ### Added
