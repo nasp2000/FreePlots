@@ -50,7 +50,7 @@
         <div><dt>Licence</dt><dd>MIT</dd></div>
         <div><dt>Runs on</dt><dd>Windows x86-64</dd></div>
         <div><dt>Runs on</dt><dd>Raspberry Pi 4 and 5</dd></div>
-        <div><dt>Latest</dt><dd class="mono">v0.1.5</dd></div>
+        <div><dt>Latest</dt><dd class="mono">v<span data-release-version>0.1.6</span></dd></div>
       </dl>
     </div>
   </section>
@@ -132,7 +132,7 @@
   <section id="features" class="band alt">
     <div class="wrap">
       <h2>Explore the features.</h2>
-      <p class="standfirst">Statistical analysis, quality engineering, design of experiments and statistical graphics. Every item below is in version 0.1.5.</p>
+      <p class="standfirst">Statistical analysis, quality engineering, design of experiments and statistical graphics. Every item below is in version <span data-release-version>0.1.6</span>.</p>
       <div class="areas">
         <div>
           <h3>Statistical Analysis</h3>
@@ -227,7 +227,7 @@
           <tr><td><a href="datasets/gauge-rr.csv">gauge-rr.csv</a></td><td>60</td><td>4</td><td>Gauge R&amp;R</td></tr>
         </tbody>
       </table>
-      <p class="note">Everything above is in 0.1.5. <a href="#download">Download it</a> and follow the same steps.</p>
+      <p class="note">Everything above is in <span data-release-version>0.1.6</span>. <a href="#download">Download it</a> and follow the same steps.</p>
     </div>
   </section>
 
@@ -257,19 +257,13 @@
         </div>
         <div>
           <h3 id="changelog">Changelog</h3>
-          <p class="note">0.1.5, 23 November 2026</p>
-          <ul>
-            <li>Batch scripts, Python examples and import of <span class="mono">.mpj</span> projects.</li>
-            <li>Mixture analysis, log-rank and Cox regression.</li>
-            <li>Hierarchical clustering, discriminant analysis and factor analysis.</li>
-            <li>DPMO, yield and process Z in attribute capability, and Pp/Ppk in the Johnson transformation.</li>
-            <li>One-sided tolerance intervals and double acceptance sampling.</li>
-            <li>NIST StRD validation (Norris and Pontius).</li>
-            <li>The attribute capability summary stays on screen with a long subgroup table.</li>
-            <li>A sampling plan no longer prints empty observation and comparison rows.</li>
-            <li>The attribute capability column list fills its field and scrolls.</li>
+          <p class="note"><span data-release-version>0.1.6</span>, <span data-release-date>13 December 2026</span></p>
+          <ul id="release-notes">
+            <li>Double-click on a graph axis opens the axis scale dialog, in the in-app window and in the native graph window.</li>
+            <li>serde_json 1.0.157, closing three advisories published in December 2026 against 1.0.145.</li>
+            <li>pin-project-lite 0.2.19, replacing a yanked 0.2.17.</li>
           </ul>
-          <p class="note">Full history in the <a href="https://github.com/nasp2000/FreePlots/blob/main/CHANGELOG.md">changelog</a>; the <a href="https://github.com/nasp2000/FreePlots/releases/tag/v0.1.5">release notes</a> carry the same list.</p>
+          <p class="note">Full history in the <a href="https://github.com/nasp2000/FreePlots/blob/main/CHANGELOG.md">changelog</a>; the <a href="https://github.com/nasp2000/FreePlots/releases/latest">release notes</a> carry the same list.</p>
         </div>
       </div>
     </div>
@@ -296,38 +290,38 @@
 
   <section id="download" class="band dl">
     <div class="wrap">
-      <h2>Get version 0.1.5.</h2>
+      <h2>Get version <span data-release-version>0.1.6</span>.</h2>
       <p class="standfirst">One portable file per system. No installer, no account, no administrator rights.</p>
       <div class="packages">
         <article class="package">
           <div class="pkg-head">
             <h3>Windows x86-64</h3>
-            <span class="pkg-size">10.2 MB zip</span>
+            <span class="pkg-size" data-asset="windows">9.9 MB zip</span>
           </div>
           <dl class="pkg-facts">
             <div><dt>System</dt><dd>Windows, 64-bit desktop</dd></div>
             <div><dt>Architecture</dt><dd>x86-64</dd></div>
-            <div><dt>Version</dt><dd>0.1.5</dd></div>
-            <div><dt>Released</dt><dd>23 November 2026</dd></div>
+            <div><dt>Version</dt><dd><span data-release-version>0.1.6</span></dd></div>
+            <div><dt>Released</dt><dd data-release-date>13 December 2026</dd></div>
             <div><dt>Archive</dt><dd class="mono">FreePlots-windows-x86_64.zip</dd></div>
           </dl>
           <p>Unzip it and run FreePlots.exe. Windows may warn about an unsigned download: choose More info, then Run anyway.</p>
-          <div class="pkg-cta"><a class="btn primary" href="https://github.com/nasp2000/FreePlots/releases/tag/v0.1.5">Download for Windows</a></div>
+          <div class="pkg-cta"><a class="btn primary" href="https://github.com/nasp2000/FreePlots/releases/latest">Download for Windows</a></div>
         </article>
         <article class="package">
           <div class="pkg-head">
             <h3>Linux aarch64</h3>
-            <span class="pkg-size">10.8 MB zip</span>
+            <span class="pkg-size" data-asset="rpi4">10.4 MB zip</span>
           </div>
           <dl class="pkg-facts">
             <div><dt>System</dt><dd>Linux, 64-bit ARM (Raspberry Pi 4 and 5)</dd></div>
             <div><dt>Architecture</dt><dd>aarch64</dd></div>
-            <div><dt>Version</dt><dd>0.1.5</dd></div>
-            <div><dt>Released</dt><dd>23 November 2026</dd></div>
+            <div><dt>Version</dt><dd><span data-release-version>0.1.6</span></dd></div>
+            <div><dt>Released</dt><dd data-release-date>13 December 2026</dd></div>
             <div><dt>Archive</dt><dd class="mono">FreePlots-rpi4-aarch64.zip</dd></div>
           </dl>
           <p>Unzip it and run FreePlots from a terminal or a file manager. The binary is already executable.</p>
-          <div class="pkg-cta"><a class="btn ghost" href="https://github.com/nasp2000/FreePlots/releases/tag/v0.1.5">Download for Raspberry Pi</a></div>
+          <div class="pkg-cta"><a class="btn ghost" href="https://github.com/nasp2000/FreePlots/releases/latest">Download for Raspberry Pi</a></div>
         </article>
       </div>
       <h3 class="subhead">System requirements</h3>
@@ -337,7 +331,7 @@
         <div><dt>Disk</dt><dd>About 10 MB for the archive, 23 to 24 MB extracted.</dd></div>
         <div><dt>Network</dt><dd>The application does not need one after the download.</dd></div>
       </dl>
-      <p class="note">Verify the archive against <a href="https://github.com/nasp2000/FreePlots/releases/tag/v0.1.5">SHA256SUMS</a> before extracting. <a href="https://github.com/nasp2000/FreePlots">Source code</a>, <a href="https://github.com/nasp2000/FreePlots/releases/tag/v0.1.5">release notes</a> and <a href="https://github.com/nasp2000/FreePlots/releases">all releases</a> are on GitHub.</p>
+      <p class="note">Verify the archive against <a href="https://github.com/nasp2000/FreePlots/releases/latest">SHA256SUMS</a> before extracting. <a href="https://github.com/nasp2000/FreePlots">Source code</a>, <a href="https://github.com/nasp2000/FreePlots/releases/latest">release notes</a> and <a href="https://github.com/nasp2000/FreePlots/releases">all releases</a> are on GitHub.</p>
     </div>
   </section>
 </main>
@@ -358,5 +352,86 @@
     <p class="licence">MIT licence. Built in Rust.</p>
   </div>
 </footer>
+  <script>
+    // The page follows the newest GitHub release: version, dates, package
+    // sizes and the release notes come from the API, with the static text
+    // above as the no-JavaScript fallback.
+    (() => {
+      const repo = 'nasp2000/FreePlots';
+      const versionEls = document.querySelectorAll('[data-release-version]');
+      const dateEls = document.querySelectorAll('[data-release-date]');
+      const notes = document.getElementById('release-notes');
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December',
+      ];
+
+      const apply = (rel) => {
+        const version = String(rel.tag_name || '').replace(/^v/, '');
+        if (!/^\d+\.\d+\.\d+$/.test(version)) return;
+        versionEls.forEach((el) => { el.textContent = version; });
+        if (rel.published_at) {
+          const date = new Date(rel.published_at);
+          if (!Number.isNaN(date.getTime())) {
+            const text = date.getUTCDate() + ' ' + monthNames[date.getUTCMonth()] +
+              ' ' + date.getUTCFullYear();
+            dateEls.forEach((el) => { el.textContent = text; });
+          }
+        }
+        const assets = rel.assets || [];
+        document.querySelectorAll('[data-asset]').forEach((el) => {
+          const key = el.dataset.asset === 'windows' ? 'windows' : 'rpi4';
+          const asset = assets.find((a) => String(a.name || '').includes(key));
+          if (asset) el.textContent = (asset.size / 1048576).toFixed(1) + ' MB zip';
+        });
+        if (notes && rel.body) renderNotes(notes, rel.body);
+      };
+
+      const renderNotes = (list, body) => {
+        const items = [];
+        let section = '';
+        let last = null;
+        for (const raw of String(body).split('\n')) {
+          const line = raw.trim();
+          if (!line || line.startsWith('## ')) continue;
+          if (line.startsWith('### ')) {
+            section = line.slice(4).trim();
+            last = null;
+            continue;
+          }
+          const text = line.replace(/^-\s+/, '').replace(/\*\*/g, '').replace(/`/g, '');
+          if (line.startsWith('- ')) {
+            const li = document.createElement('li');
+            li.textContent = section ? section + ': ' + text : text;
+            items.push(li);
+            last = li;
+          } else if (last && /^\s+/.test(raw)) {
+            last.textContent += ' ' + text;
+          }
+        }
+        if (items.length) list.replaceChildren(...items);
+      };
+
+      try {
+        const cached = JSON.parse(localStorage.getItem('fp-release') || 'null');
+        if (cached && Date.now() - cached.at < 3600000) {
+          apply(cached.data);
+          return;
+        }
+      } catch (_) {}
+
+      fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' },
+      })
+        .then((reply) => (reply.ok ? reply.json() : Promise.reject(new Error(String(reply.status)))))
+        .then((data) => {
+          apply(data);
+          try {
+            localStorage.setItem('fp-release', JSON.stringify({ at: Date.now(), data }));
+          } catch (_) {}
+        })
+        .catch(() => {});
+    })();
+  </script>
 </body>
 </html>
